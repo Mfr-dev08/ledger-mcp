@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ledger-mcp"
+description = "Local double-entry accounting MCP server: Claude queries, categorizes and reconciles your ledger while Python does all the math"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["mcp>=2.4,<3"]
+dynamic = ["version"]
+
+[project.urls]
+Repository = "https://github.com/Mfr-dev08/ledger-mcp"
+
+[project.scripts]
+ledger-mcp = "ledger_mcp.server:main"
+
+[tool.setuptools]
+packages = ["ledger_mcp"]
+
+[tool.setuptools.dynamic]
+version = { attr = "ledger_mcp.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
